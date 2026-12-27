@@ -1,17 +1,18 @@
-"""Entrypoint: write the one-line entry to /output/entry.txt (1-200 chars, one line)."""
+"""Notice pinned to the pot: the plant has quit, politely but firmly."""
+
 from pathlib import Path
 
-LINE = "I didn't die, I retired: you watered me on a schedule invented by guilt, so I dropped my brown leaves as a resignation letter, effective immediately."
-OUTPUT_PATH = Path("/output/entry.txt")
+# Guilt-based watering schedule cited as grounds for resignation.
+NOTICE_TEXT = (
+    "I didn't die, I retired: you watered me on a schedule invented by guilt, "
+    "so I dropped my brown leaves as a resignation letter, effective immediately."
+)
 
-def write_entry() -> Path:
-    assert "\n" not in LINE and 1 <= len(LINE) <= 200
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
-    return OUTPUT_PATH
 
-def main() -> None:
-    write_entry()
+def deliver(destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(NOTICE_TEXT.encode("utf-8"))
+
 
 if __name__ == "__main__":
-    main()
+    deliver(Path("/output/entry.txt"))
